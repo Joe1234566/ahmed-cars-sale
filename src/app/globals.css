@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #b91c1c;
+  --accent-light: #ef4444;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #128c7e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #111318;
+  color: #f1f5f9;
+  font-family: 'Cairo', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* RTL-aware scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1d26;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d3a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Utility classes */
+@layer components {
+  .btn-accent {
+    @apply inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white font-semibold px-5 py-3 rounded-xl transition-all duration-200 shadow-lg hover:shadow-accent/30;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-2 text-white font-semibold px-5 py-3 rounded-xl transition-all duration-200 shadow-lg;
+    background-color: var(--whatsapp);
+  }
+  .btn-whatsapp:hover {
+    background-color: var(--whatsapp-dark);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-surface-border text-slate-300 hover:text-white hover:border-accent font-semibold px-5 py-3 rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-2xl overflow-hidden transition-all duration-300;
+  }
+  .card:hover {
+    @apply border-accent/40 shadow-xl;
+    box-shadow: 0 20px 40px rgba(185, 28, 28, 0.1);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-slate-400 text-lg;
+  }
+
+  .spec-badge {
+    @apply text-xs font-bold px-2.5 py-1 rounded-full border;
+  }
+
+  .spec-gulf {
+    @apply spec-badge bg-blue-950/60 border-blue-700/50 text-blue-300;
+  }
+
+  .spec-oman_agency {
+    @apply spec-badge bg-green-950/60 border-green-700/50 text-green-300;
+  }
+
+  .spec-imported {
+    @apply spec-badge bg-purple-950/60 border-purple-700/50 text-purple-300;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-card border border-surface-border rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-accent transition-colors;
+  }
+
+  .select-field {
+    @apply input-field appearance-none cursor-pointer;
+  }
+}
